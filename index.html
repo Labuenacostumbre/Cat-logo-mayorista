@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Venta Mayorista | La Buena Costumbre</title>
 
 <style>
@@ -27,8 +26,6 @@ body {
   color: var(--marron);
   font-family: Georgia, "Times New Roman", serif;
 }
-
-/* ENCABEZADO */
 
 header {
   background: var(--marron);
@@ -62,8 +59,6 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-
-/* PORTADA */
 
 .hero {
   padding: 70px 8%;
@@ -101,8 +96,6 @@ button {
   font-size: 12px;
   letter-spacing: 1px;
 }
-
-/* PRODUCTOS */
 
 main {
   max-width: 1120px;
@@ -185,7 +178,7 @@ main {
   color: #76533a;
 }
 
-/* IMAGEN AMPLIADA */
+/* FOTOS AMPLIABLES */
 
 .modal-foto {
   display: none;
@@ -219,8 +212,6 @@ main {
   cursor: pointer;
 }
 
-/* PIE DE PAGINA */
-
 footer {
   background: var(--marron);
   color: var(--fondo);
@@ -243,8 +234,6 @@ footer a {
   color: #e0cdb7;
   margin-top: 12px;
 }
-
-/* CELULARES */
 
 @media(max-width: 800px) {
   .grid {
@@ -271,7 +260,7 @@ footer a {
   }
 }
 
-/* PDF */
+/* IMPRESIÓN Y PDF */
 
 @media print {
   @page {
@@ -337,7 +326,6 @@ footer a {
 <body>
 
 <header>
-
   <div class="brand">
     LA BUENA COSTUMBRE
     <small>UNA TRADICIÓN QUE NOS UNE</small>
@@ -346,16 +334,12 @@ footer a {
   <button onclick="window.print()">
     Descargar catálogo PDF
   </button>
-
 </header>
 
 <!-- PORTADA -->
 
 <section class="hero">
-
-  <div class="eyebrow">
-    Catálogo para revendedores
-  </div>
+  <div class="eyebrow">Catálogo para revendedores</div>
 
   <h1>Venta mayorista</h1>
 
@@ -365,14 +349,8 @@ footer a {
     para acompañar cada momento.
   </p>
 
-  <div class="pill">
-    PRECIOS MAYORISTAS
-  </div>
-
-  <div class="pill">
-    COMPRA MÍNIMA: $3.200
-  </div>
-
+  <div class="pill">PRECIOS MAYORISTAS</div>
+  <div class="pill">COMPRA MÍNIMA: $3.200</div>
 </section>
 
 <main>
@@ -385,9 +363,7 @@ footer a {
 <!-- BOMBILLAS -->
 
 <section class="category">
-
 <h3>Bombillas</h3>
-
 <div class="grid">
 
 <article class="product">
@@ -428,9 +404,7 @@ footer a {
 <!-- MATES -->
 
 <section class="category">
-
 <h3>Mates</h3>
-
 <div class="grid">
 
 <article class="product">
@@ -522,14 +496,6 @@ footer a {
 </article>
 
 <article class="product">
-<img src="matealgarrobo.jpg.JPG" alt="Mate algarrobo">
-<div class="info">
-<div class="name">Mate algarrobo</div>
-<div class="price">$360</div>
-</div>
-</article>
-
-<article class="product">
 <img src="imperialvirolalisaacero.jpg.png" alt="Imperial virola lisa de acero">
 <div class="info">
 <div class="name">Imperial virola lisa de acero</div>
@@ -546,7 +512,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="algarrobovirolacincelada.jpg.png" alt="Mate algarrobo virola cincelada">
+<img src="algarrobovirolacincelada.jpg.png" alt="Mate algarrobo con virola cincelada">
 <div class="info">
 <div class="name">Mate algarrobo con virola cincelada</div>
 <div class="price">$830</div>
@@ -567,9 +533,7 @@ footer a {
 <!-- MATERAS Y ACCESORIOS -->
 
 <section class="category">
-
 <h3>Materas y accesorios</h3>
-
 <div class="grid">
 
 <article class="product">
@@ -649,18 +613,11 @@ footer a {
 
 </main>
 
-<!-- PIE -->
-
 <footer>
-
 <strong>La Buena Costumbre</strong>
-
 <br>
-
 Una tradición que nos une
-
 <br>
-
 <a href="https://www.instagram.com/labuenacostumbre_/" target="_blank">
 @labuenacostumbre_
 </a>
@@ -672,47 +629,30 @@ Envíos a coordinar. El costo del envío queda a cargo del comprador.
 <br>
 Para realizar pedidos o consultar disponibilidad, contactanos por Instagram.
 </div>
-
 </footer>
 
-<!-- VENTANA DE FOTOS -->
+<!-- VISOR DE FOTOS -->
 
 <div class="modal-foto" id="modalFoto" onclick="cerrarFoto()">
-
   <span class="cerrar-foto">&times;</span>
-
   <img id="imagenGrande" src="" alt="Producto ampliado">
-
 </div>
 
 <script>
-
 document.querySelectorAll('.product img').forEach(img => {
-
   img.addEventListener('click', function() {
-
     document.getElementById('imagenGrande').src = this.src;
-
     document.getElementById('modalFoto').classList.add('activo');
-
   });
-
 });
 
 function cerrarFoto() {
-
   document.getElementById('modalFoto').classList.remove('activo');
-
 }
 
 document.addEventListener('keydown', function(e) {
-
-  if (e.key === 'Escape') {
-    cerrarFoto();
-  }
-
+  if (e.key === 'Escape') cerrarFoto();
 });
-
 </script>
 
 </body>
