@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo Mayorista | La Buena Costumbre</title>
+
+<title>Venta Mayorista | La Buena Costumbre</title>
 
 <style>
 :root {
@@ -26,6 +27,8 @@ body {
   color: var(--marron);
   font-family: Georgia, "Times New Roman", serif;
 }
+
+/* ENCABEZADO */
 
 header {
   background: var(--marron);
@@ -60,6 +63,8 @@ button {
   cursor: pointer;
 }
 
+/* PORTADA */
+
 .hero {
   padding: 70px 8%;
   text-align: center;
@@ -84,17 +89,20 @@ button {
   margin: auto;
   color: #6c5541;
   line-height: 1.8;
+  font-size: 16px;
 }
 
 .pill {
   display: inline-block;
-  margin-top: 25px;
-  padding: 10px 20px;
+  margin: 14px 6px 0;
+  padding: 11px 20px;
   border: 1px solid var(--suave);
   border-radius: 30px;
   font-size: 12px;
   letter-spacing: 1px;
 }
+
+/* PRODUCTOS */
 
 main {
   max-width: 1120px;
@@ -142,6 +150,7 @@ main {
   border-radius: 10px;
   overflow: hidden;
   break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .product img {
@@ -151,16 +160,12 @@ main {
   background: #f1e9df;
   padding: 10px;
   display: block;
+  cursor: zoom-in;
+  transition: transform .25s ease;
 }
 
-.noimg {
-  height: 190px;
-  background: #f1e9df;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #a28b74;
-  font-size: 12px;
+.product img:hover {
+  transform: scale(1.04);
 }
 
 .info {
@@ -179,6 +184,42 @@ main {
   margin-top: 9px;
   color: #76533a;
 }
+
+/* IMAGEN AMPLIADA */
+
+.modal-foto {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(25, 18, 13, .92);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-foto.activo {
+  display: flex;
+}
+
+.modal-foto img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cerrar-foto {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+/* PIE DE PAGINA */
 
 footer {
   background: var(--marron);
@@ -203,13 +244,14 @@ footer a {
   margin-top: 12px;
 }
 
+/* CELULARES */
+
 @media(max-width: 800px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .product img,
-  .noimg {
+  .product img {
     height: 160px;
   }
 }
@@ -223,7 +265,13 @@ footer a {
   header button {
     width: 100%;
   }
+
+  .hero {
+    padding: 50px 6%;
+  }
 }
+
+/* PDF */
 
 @media print {
   @page {
@@ -254,8 +302,7 @@ footer a {
     gap: 10px;
   }
 
-  .product img,
-  .noimg {
+  .product img {
     height: 135px;
   }
 
@@ -279,6 +326,10 @@ footer a {
   footer {
     padding: 22px;
   }
+
+  .modal-foto {
+    display: none !important;
+  }
 }
 </style>
 </head>
@@ -286,6 +337,7 @@ footer a {
 <body>
 
 <header>
+
   <div class="brand">
     LA BUENA COSTUMBRE
     <small>UNA TRADICIÓN QUE NOS UNE</small>
@@ -294,10 +346,16 @@ footer a {
   <button onclick="window.print()">
     Descargar catálogo PDF
   </button>
+
 </header>
 
+<!-- PORTADA -->
+
 <section class="hero">
-  <div class="eyebrow">Catálogo para revendedores</div>
+
+  <div class="eyebrow">
+    Catálogo para revendedores
+  </div>
 
   <h1>Venta mayorista</h1>
 
@@ -307,7 +365,14 @@ footer a {
     para acompañar cada momento.
   </p>
 
-  <div class="pill">PRECIOS MAYORISTAS</div>
+  <div class="pill">
+    PRECIOS MAYORISTAS
+  </div>
+
+  <div class="pill">
+    COMPRA MÍNIMA: $3.200
+  </div>
+
 </section>
 
 <main>
@@ -320,6 +385,7 @@ footer a {
 <!-- BOMBILLAS -->
 
 <section class="category">
+
 <h3>Bombillas</h3>
 
 <div class="grid">
@@ -362,6 +428,7 @@ footer a {
 <!-- MATES -->
 
 <section class="category">
+
 <h3>Mates</h3>
 
 <div class="grid">
@@ -375,7 +442,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="Matecamioneroconboquilla.jpg.png" alt="Camionero con boquilla">
+<img src="Matecamioneroconboquilla.jpg.png" alt="Camionero con boquilla de acero">
 <div class="info">
 <div class="name">Camionero con boquilla de acero</div>
 <div class="price">$365</div>
@@ -383,7 +450,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="camionerocat.jpg.heic" alt="Mate camionero">
+<img src="camionerocat.jpg.heic" alt="Mate camionero sin virola">
 <div class="info">
 <div class="name">Mate camionero sin virola</div>
 <div class="price">$240</div>
@@ -391,7 +458,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="mateporongosinbo.jpg.png" alt="Mate porongo">
+<img src="mateporongosinbo.jpg.png" alt="Mate porongo sin virola">
 <div class="info">
 <div class="name">Mate porongo sin virola</div>
 <div class="price">$210</div>
@@ -407,7 +474,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="bocachatacobre.jpg.png" alt="Mate boca chata cobre">
+<img src="bocachatacobre.jpg.png" alt="Mate boca chata de cobre">
 <div class="info">
 <div class="name">Mate boca chata de cobre</div>
 <div class="price">$445</div>
@@ -415,7 +482,7 @@ footer a {
 </article>
 
 <article class="product">
-<div class="noimg">FOTO PENDIENTE</div>
+<img src="porongovirolaancha.jpg.png" alt="Mate porongo virola ancha">
 <div class="info">
 <div class="name">Mate porongo virola ancha</div>
 <div class="price">$335</div>
@@ -423,7 +490,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="imperialbocalisa.jpg.png" alt="Imperial boca lisa">
+<img src="imperialbocalisa.jpg.png" alt="Imperial boca de acero lisa">
 <div class="info">
 <div class="name">Imperial boca de acero lisa</div>
 <div class="price">$730</div>
@@ -447,7 +514,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="barrilcobre.jpg.png" alt="Mate barril cobre">
+<img src="barrilcobre.jpg.png" alt="Mate barril algarrobo cobre">
 <div class="info">
 <div class="name">Mate barril algarrobo con virola chata de cobre</div>
 <div class="price">$500</div>
@@ -463,7 +530,7 @@ footer a {
 </article>
 
 <article class="product">
-<div class="noimg">FOTO PENDIENTE</div>
+<img src="imperialvirolalisaacero.jpg.png" alt="Imperial virola lisa de acero">
 <div class="info">
 <div class="name">Imperial virola lisa de acero</div>
 <div class="price">$950</div>
@@ -471,7 +538,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="ranchero.jpg.HEIC" alt="Mate ranchero">
+<img src="ranchero.jpg.HEIC" alt="Mate ranchero de algarrobo">
 <div class="info">
 <div class="name">Mate ranchero de algarrobo</div>
 <div class="price">$920</div>
@@ -479,7 +546,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="algarrobovirolacincelada.jpg.png" alt="Mate algarrobo cincelado">
+<img src="algarrobovirolacincelada.jpg.png" alt="Mate algarrobo virola cincelada">
 <div class="info">
 <div class="name">Mate algarrobo con virola cincelada</div>
 <div class="price">$830</div>
@@ -487,7 +554,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="camioneroalgarrobo.jpg.png" alt="Camionero algarrobo">
+<img src="camioneroalgarrobo.jpg.png" alt="Camionero de algarrobo">
 <div class="info">
 <div class="name">Camionero de algarrobo</div>
 <div class="price">$600</div>
@@ -500,6 +567,7 @@ footer a {
 <!-- MATERAS Y ACCESORIOS -->
 
 <section class="category">
+
 <h3>Materas y accesorios</h3>
 
 <div class="grid">
@@ -521,7 +589,7 @@ footer a {
 </article>
 
 <article class="product">
-<img src="yerbera.jpg.heic" alt="Yerberas">
+<img src="yerbera.jpg.heic" alt="Yerberas de tela">
 <div class="info">
 <div class="name">Yerberas de tela</div>
 <div class="price">$240</div>
@@ -581,21 +649,71 @@ footer a {
 
 </main>
 
+<!-- PIE -->
+
 <footer>
+
 <strong>La Buena Costumbre</strong>
+
 <br>
+
 Una tradición que nos une
+
 <br>
+
 <a href="https://www.instagram.com/labuenacostumbre_/" target="_blank">
 @labuenacostumbre_
 </a>
 
 <div class="note">
+Compra mínima mayorista: $3.200.
+<br>
 Envíos a coordinar. El costo del envío queda a cargo del comprador.
 <br>
 Para realizar pedidos o consultar disponibilidad, contactanos por Instagram.
 </div>
+
 </footer>
+
+<!-- VENTANA DE FOTOS -->
+
+<div class="modal-foto" id="modalFoto" onclick="cerrarFoto()">
+
+  <span class="cerrar-foto">&times;</span>
+
+  <img id="imagenGrande" src="" alt="Producto ampliado">
+
+</div>
+
+<script>
+
+document.querySelectorAll('.product img').forEach(img => {
+
+  img.addEventListener('click', function() {
+
+    document.getElementById('imagenGrande').src = this.src;
+
+    document.getElementById('modalFoto').classList.add('activo');
+
+  });
+
+});
+
+function cerrarFoto() {
+
+  document.getElementById('modalFoto').classList.remove('activo');
+
+}
+
+document.addEventListener('keydown', function(e) {
+
+  if (e.key === 'Escape') {
+    cerrarFoto();
+  }
+
+});
+
+</script>
 
 </body>
 </html>
